@@ -1,0 +1,24 @@
+# --- Alexa Smart Home Skill (full, remote) ---
+# Paste into configuration.yaml, then restart Home Assistant.
+# `filter` controls which entities Alexa can see — start small, expand later.
+
+alexa:
+  smart_home:
+    filter:
+      include_domains:
+        - light
+        - switch
+        - cover
+        - lock
+        - climate
+        - scene
+      # include_entities:
+      #   - fan.bedroom
+      # exclude_entities:
+      #   - light.secret_room
+
+    # --- Optional: proactive state reporting (live status in the Alexa app) ---
+    # Requires a "Login with Amazon" security profile (see the guide).
+    # endpoint: https://api.amazonalexa.com/v3/events   # US; use the EU/FE endpoint for your region
+    # client_id: !secret alexa_client_id
+    # client_secret: !secret alexa_client_secret

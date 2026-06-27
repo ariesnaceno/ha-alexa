@@ -1,0 +1,21 @@
+# --- Alexa via Emulated Hue (local-only) ---
+# Paste into configuration.yaml, set your HA LAN IP, then restart Home Assistant.
+
+emulated_hue:
+  host_ip: 192.168.1.10        # <-- your HA's LAN IP
+  advertise_ip: 192.168.1.10   # <-- same IP
+  listen_port: 80              # Echo discovery requires port 80
+  upnp_bind_multicast: true
+  expose_by_default: false     # opt-in per entity (recommended)
+  exposed_domains:
+    - light
+    - switch
+    - fan
+
+# Then expose specific entities in customize.yaml:
+#
+#   light.living_room:
+#     emulated_hue: true
+#   switch.coffee_maker:
+#     emulated_hue: true
+#     emulated_hue_name: "Coffee"
